@@ -129,10 +129,12 @@ ios/ or android/
 **Structure Decision**: [DEFAULT to Option 1 unless Technical Context indicates web/mobile app]
 
 ## Phase 0: Outline & Research
+**MCPs**: `exa`, `ref`, `context7`
+
 1. **Extract unknowns from Technical Context** above:
-   - For each NEEDS CLARIFICATION → research task
-   - For each dependency → best practices task
-   - For each integration → patterns task
+   - For each NEEDS CLARIFICATION → research task. **MCP**: `exa` (for broad concepts), `ref` (for technical docs).
+   - For each dependency → best practices task. **MCP**: `ref` (for official docs), `context7` (for npm library docs).
+   - For each integration → patterns task. **MCP**: `ref`, `exa`.
 
 2. **Generate and dispatch research agents**:
    ```
@@ -151,6 +153,7 @@ ios/ or android/
 
 ## Phase 1: Design & Contracts
 *Prerequisites: research.md complete*
+**MCPs**: `ref`, `shadcn-ui`
 
 1. **Extract entities from feature spec** → `data-model.md`:
    - Entity name, fields, relationships
@@ -159,7 +162,7 @@ ios/ or android/
 
 2. **Generate API contracts** from functional requirements:
    - For each user action → endpoint
-   - Use standard REST/GraphQL patterns
+   - Use standard REST/GraphQL patterns. **MCP**: `ref` (to look up patterns).
    - Output OpenAPI/GraphQL schema to `/contracts/`
 
 3. **Generate contract tests** from contracts:
@@ -167,11 +170,15 @@ ios/ or android/
    - Assert request/response schemas
    - Tests must fail (no implementation yet)
 
-4. **Extract test scenarios** from user stories:
+4. **Design UI components** (if applicable):
+   - For each page or view → identify required components.
+   - **MCP**: `shadcn-ui` (to list, get, and preview components).
+
+5. **Extract test scenarios** from user stories:
    - Each story → integration test scenario
    - Quickstart test = story validation steps
 
-5. **Update agent file incrementally** (O(1) operation):
+6. **Update agent file incrementally** (O(1) operation):
    - Run `/scripts/bash/update-agent-context.sh copilot` for your AI assistant
    - If exists: Add only NEW tech from current plan
    - Preserve manual additions between markers
@@ -203,6 +210,7 @@ ios/ or android/
 
 ## Phase 3+: Future Implementation
 *These phases are beyond the scope of the /plan command*
+**MCPs**: `ref`, `context7`, `shadcn-ui`
 
 **Phase 3**: Task execution (/tasks command creates tasks.md)  
 **Phase 4**: Implementation (execute tasks.md following constitutional principles)  

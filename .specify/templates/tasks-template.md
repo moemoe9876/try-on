@@ -43,44 +43,50 @@
 - Paths shown below assume single project - adjust based on plan.md structure
 
 ## Phase 3.1: Setup
+**MCPs**: `ref`, `context7`
 - [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T002 Initialize [language] project with [framework] dependencies. **MCPs**: `ref`, `context7` (to find correct package names and versions).
+- [ ] T003 [P] Configure linting and formatting tools. **MCP**: `ref` (for configuration docs).
 
 ## Phase 3.2: Tests First (TDD) ⚠️ MUST COMPLETE BEFORE 3.3
+**MCPs**: `ref`
 **CRITICAL: These tests MUST be written and MUST FAIL before ANY implementation**
-- [ ] T004 [P] Contract test POST /api/users in tests/contract/test_users_post.py
+- [ ] T004 [P] Contract test POST /api/users in tests/contract/test_users_post.py. **MCP**: `ref` (for testing library syntax).
 - [ ] T005 [P] Contract test GET /api/users/{id} in tests/contract/test_users_get.py
 - [ ] T006 [P] Integration test user registration in tests/integration/test_registration.py
 - [ ] T007 [P] Integration test auth flow in tests/integration/test_auth.py
 
 ## Phase 3.3: Core Implementation (ONLY after tests are failing)
-- [ ] T008 [P] User model in src/models/user.py
+**MCPs**: `ref`, `context7`, `shadcn-ui`
+- [ ] T008 [P] User model in src/models/user.py. **MCP**: `ref` (for ORM/library docs).
 - [ ] T009 [P] UserService CRUD in src/services/user_service.py
 - [ ] T010 [P] CLI --create-user in src/cli/user_commands.py
 - [ ] T011 POST /api/users endpoint
 - [ ] T012 GET /api/users/{id} endpoint
 - [ ] T013 Input validation
 - [ ] T014 Error handling and logging
+- [ ] T015 [P] Frontend component for user profile. **MCP**: `shadcn-ui` (to get component code).
 
 ## Phase 3.4: Integration
-- [ ] T015 Connect UserService to DB
-- [ ] T016 Auth middleware
-- [ ] T017 Request/response logging
-- [ ] T018 CORS and security headers
+**MCPs**: `ref`
+- [ ] T016 Connect UserService to DB. **MCP**: `ref` (for DB driver docs).
+- [ ] T017 Auth middleware
+- [ ] T018 Request/response logging
+- [ ] T019 CORS and security headers
 
 ## Phase 3.5: Polish
-- [ ] T019 [P] Unit tests for validation in tests/unit/test_validation.py
-- [ ] T020 Performance tests (<200ms)
-- [ ] T021 [P] Update docs/api.md
-- [ ] T022 Remove duplication
-- [ ] T023 Run manual-testing.md
+**MCPs**: `ref`
+- [ ] T020 [P] Unit tests for validation in tests/unit/test_validation.py
+- [ ] T021 Performance tests (<200ms)
+- [ ] T022 [P] Update docs/api.md
+- [ ] T023 Remove duplication
+- [ ] T024 Run manual-testing.md
 
 ## Dependencies
-- Tests (T004-T007) before implementation (T008-T014)
-- T008 blocks T009, T015
-- T016 blocks T018
-- Implementation before polish (T019-T023)
+- Tests (T004-T007) before implementation (T008-T015)
+- T008 blocks T009, T016
+- T017 blocks T019
+- Implementation before polish (T020-T024)
 
 ## Parallel Example
 ```

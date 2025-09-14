@@ -52,6 +52,16 @@ When creating this spec from a user prompt:
 
 ---
 
+## MCP Integration
+While this specification focuses on *what* to build, not *how*, the planning and research phases that follow rely on MCPs to resolve ambiguities.
+
+- **Resolving `[NEEDS CLARIFICATION]` markers**:
+  - **`exa`**: Use for broad questions about concepts, domains, or user expectations (e.g., "What is the standard data retention period for e-commerce?").
+  - **`ref`**: Use for questions about technical feasibility or platform constraints (e.g., "Does the Stripe API support deferred payments?").
+  - **`context7`**: Use to check if a specific library exists to solve a problem before committing to building it from scratch.
+
+---
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### Primary User Story
