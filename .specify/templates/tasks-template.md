@@ -32,6 +32,11 @@
 9. Return: SUCCESS (tasks ready for execution)
 ```
 
+## MCP Research Policy
+- Before writing or updating any documentation task description, call `exa` to surface the latest references, then confirm implementation details with `ref` or `context7`.
+- Include MCP tool names in task descriptions when docs must be consulted so executors know which tool to call.
+- `context7` is required for npm package lookups (resolve ID → fetch docs) and `ref` for all other official references.
+
 ## Format: `[ID] [P?] Description`
 - **[P]**: Can run in parallel (different files, no dependencies)
 - Include exact file paths in descriptions
@@ -43,22 +48,22 @@
 - Paths shown below assume single project - adjust based on plan.md structure
 
 ## Phase 3.1: Setup
-**MCPs**: `ref`, `context7`
+**MCPs**: `exa`, `ref`, `context7`
 - [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies. **MCPs**: `ref`, `context7` (to find correct package names and versions).
-- [ ] T003 [P] Configure linting and formatting tools. **MCP**: `ref` (for configuration docs).
+- [ ] T002 Initialize [language] project with [framework] dependencies. **MCP flow**: `exa` → locate latest setup guides, `ref`/`context7` → confirm package names and versions.
+- [ ] T003 [P] Configure linting and formatting tools. **MCPs**: `exa` (discover recommended configurations), `ref` (for configuration docs).
 
 ## Phase 3.2: Tests First (TDD) ⚠️ MUST COMPLETE BEFORE 3.3
-**MCPs**: `ref`
+**MCPs**: `exa`, `ref`
 **CRITICAL: These tests MUST be written and MUST FAIL before ANY implementation**
-- [ ] T004 [P] Contract test POST /api/users in tests/contract/test_users_post.py. **MCP**: `ref` (for testing library syntax).
+- [ ] T004 [P] Contract test POST /api/users in tests/contract/test_users_post.py. **MCP flow**: `exa` (confirm latest testing patterns), `ref` (testing library syntax).
 - [ ] T005 [P] Contract test GET /api/users/{id} in tests/contract/test_users_get.py
 - [ ] T006 [P] Integration test user registration in tests/integration/test_registration.py
 - [ ] T007 [P] Integration test auth flow in tests/integration/test_auth.py
 
 ## Phase 3.3: Core Implementation (ONLY after tests are failing)
-**MCPs**: `ref`, `context7`, `shadcn-ui`
-- [ ] T008 [P] User model in src/models/user.py. **MCP**: `ref` (for ORM/library docs).
+**MCPs**: `exa`, `ref`, `context7`, `shadcn-ui`
+- [ ] T008 [P] User model in src/models/user.py. **MCP flow**: `exa` (pattern search), `ref` (ORM/library docs).
 - [ ] T009 [P] UserService CRUD in src/services/user_service.py
 - [ ] T010 [P] CLI --create-user in src/cli/user_commands.py
 - [ ] T011 POST /api/users endpoint
@@ -68,15 +73,15 @@
 - [ ] T015 [P] Frontend component for user profile. **MCP**: `shadcn-ui` (to get component code).
 
 ## Phase 3.4: Integration
-**MCPs**: `ref`
-- [ ] T016 Connect UserService to DB. **MCP**: `ref` (for DB driver docs).
+**MCPs**: `exa`, `ref`
+- [ ] T016 Connect UserService to DB. **MCP flow**: `exa` (integration patterns), `ref` (DB driver docs).
 - [ ] T017 Auth middleware
 - [ ] T018 Request/response logging
 - [ ] T019 CORS and security headers
 
 ## Phase 3.5: Polish
-**MCPs**: `ref`
-- [ ] T020 [P] Unit tests for validation in tests/unit/test_validation.py
+**MCPs**: `exa`, `ref`
+- [ ] T020 [P] Unit tests for validation in tests/unit/test_validation.py. **MCPs**: `exa`, `ref` (latest validation strategies).
 - [ ] T021 Performance tests (<200ms)
 - [ ] T022 [P] Update docs/api.md
 - [ ] T023 Remove duplication

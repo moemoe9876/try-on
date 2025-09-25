@@ -53,12 +53,12 @@ When creating this spec from a user prompt:
 ---
 
 ## MCP Integration
-While this specification focuses on *what* to build, not *how*, the planning and research phases that follow rely on MCPs to resolve ambiguities.
+While this specification focuses on *what* to build, not *how*, any clarifications or references gathered during specification **must** come from MCP queries so downstream agents inherit verified, current information.
 
 - **Resolving `[NEEDS CLARIFICATION]` markers**:
-  - **`exa`**: Use for broad questions about concepts, domains, or user expectations (e.g., "What is the standard data retention period for e-commerce?").
-  - **`ref`**: Use for questions about technical feasibility or platform constraints (e.g., "Does the Stripe API support deferred payments?").
-  - **`context7`**: Use to check if a specific library exists to solve a problem before committing to building it from scratch.
+  - **`exa`**: Use for broad questions about concepts, domains, or user expectations (e.g., "What is the standard data retention period for e-commerce?") and to locate fresh sources before narrowing in.
+  - **`ref`**: Use for questions about technical feasibility or platform constraints (e.g., "Does the Stripe API support deferred payments?") and always capture the referenced URL or doc identifier in the response.
+  - **`context7`**: Use to check if a specific library exists to solve a problem before committing to building it from scratch; resolve the library ID, then pull the relevant doc sections.
 
 ---
 

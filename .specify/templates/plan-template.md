@@ -29,6 +29,12 @@
 - Phase 2: /tasks command creates tasks.md
 - Phase 3-4: Implementation execution (manual or via tools)
 
+## MCP Research Policy
+- All documentation, API references, and best-practice guidance **must** originate from MCP tool calls made during the session.
+- Use `exa` to locate the most relevant and current sources before narrowing in with `ref` or `context7`.
+- When citing a library or framework detail, invoke `ref` (for general tech docs) or `context7` (for npm packages) to confirm the latest information.
+- Capture key MCP call outputs in `research.md` so future phases understand the source of truth.
+
 ## Summary
 [Extract from feature spec: primary requirement + technical approach from research]
 
@@ -132,9 +138,9 @@ ios/ or android/
 **MCPs**: `exa`, `ref`, `context7`
 
 1. **Extract unknowns from Technical Context** above:
-   - For each NEEDS CLARIFICATION → research task. **MCP**: `exa` (for broad concepts), `ref` (for technical docs).
-   - For each dependency → best practices task. **MCP**: `ref` (for official docs), `context7` (for npm library docs).
-   - For each integration → patterns task. **MCP**: `ref`, `exa`.
+   - For each NEEDS CLARIFICATION → research task. **MCP**: Start with `exa` to identify the authoritative source, then confirm via `ref`.
+   - For each dependency → best practices task. **MCP**: `ref` (official docs), `context7` (npm library docs) with `resolve-library-id` before fetching docs.
+   - For each integration → patterns task. **MCP**: `ref` for supported patterns, `exa` for comparative research.
 
 2. **Generate and dispatch research agents**:
    ```
@@ -144,7 +150,7 @@ ios/ or android/
      Task: "Find best practices for {tech} in {domain}"
    ```
 
-3. **Consolidate findings** in `research.md` using format:
+3. **Consolidate findings** in `research.md` using format (include MCP citation snippet for each finding):
    - Decision: [what was chosen]
    - Rationale: [why chosen]
    - Alternatives considered: [what else evaluated]
@@ -153,7 +159,7 @@ ios/ or android/
 
 ## Phase 1: Design & Contracts
 *Prerequisites: research.md complete*
-**MCPs**: `ref`, `shadcn-ui`
+**MCPs**: `ref`, `context7`, `shadcn-ui`
 
 1. **Extract entities from feature spec** → `data-model.md`:
    - Entity name, fields, relationships
@@ -162,7 +168,7 @@ ios/ or android/
 
 2. **Generate API contracts** from functional requirements:
    - For each user action → endpoint
-   - Use standard REST/GraphQL patterns. **MCP**: `ref` (to look up patterns).
+   - Use standard REST/GraphQL patterns. **MCP**: `ref` (to look up patterns and protocol requirements).
    - Output OpenAPI/GraphQL schema to `/contracts/`
 
 3. **Generate contract tests** from contracts:
@@ -172,7 +178,7 @@ ios/ or android/
 
 4. **Design UI components** (if applicable):
    - For each page or view → identify required components.
-   - **MCP**: `shadcn-ui` (to list, get, and preview components).
+   - **MCPs**: `exa` (discover UI best practices when unclear), `ref` (design system docs), `shadcn-ui` (component generation after confirming guidance).
 
 5. **Extract test scenarios** from user stories:
    - Each story → integration test scenario
